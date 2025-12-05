@@ -10,7 +10,8 @@ export type EventType =
   | 'milestone_watch_time'
   | 'role_first_impression'
   | 'role_completed_view'
-  | 'role_repeat_engagement';
+  | 'role_repeat_engagement'
+  | 'reaction';
 
 export interface ActivityEvent {
   id: string;
@@ -28,5 +29,8 @@ export interface ActivityEvent {
     roleTitle?: string;
     engagementCount?: number;
     status?: 'active' | 'removed';
+    personName?: string;
+    linkedInUrl?: string;
+    reactionType?: string;
   };
 }

@@ -166,4 +166,18 @@ export const mockEvents: ActivityEvent[] = [
       roleTitle: 'Mine Operations Superintendent',
     },
   },
+  {
+    id: '15',
+    type: 'reaction',
+    category: 'content',
+    title: 'Reaction: Sarah Mitchell Engaged with Content',
+    description: 'Sarah Mitchell placed a reaction on "How IronPeak Can Reduce LTI Rates with Real-Time Hazard Detection".',
+    timestamp: new Date('2025-11-27T10:00:00'),
+    metadata: {
+      personName: 'Sarah Mitchell',
+      linkedInUrl: 'https://linkedin.com/in/sarah-mitchell',
+      contentTitle: 'How IronPeak Can Reduce LTI Rates',
+      reactionType: '👍',
+    },
+  },
 ];

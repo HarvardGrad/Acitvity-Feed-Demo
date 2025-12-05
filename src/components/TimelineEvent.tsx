@@ -9,7 +9,8 @@ import {
   CheckCircle,
   XCircle,
   ThumbsUp,
-  ThumbsDown
+  ThumbsDown,
+  Heart
 } from 'lucide-react';
 import type { ActivityEvent } from '../types/activity';
 
@@ -48,6 +49,8 @@ export function TimelineEvent({ event, isLast, onLabelClick }: TimelineEventProp
       case 'role_completed_view':
       case 'role_repeat_engagement':
         return <Briefcase className="w-4 h-4" />;
+      case 'reaction':
+        return <Heart className="w-4 h-4" />;
       default:
         return <TrendingUp className="w-4 h-4" />;
     }
@@ -55,6 +58,7 @@ export function TimelineEvent({ event, isLast, onLabelClick }: TimelineEventProp
 
   const getIconColor = () => {
     if (event.type.includes('removed')) return 'text-[#9B9692]';
+    if (event.type === 'reaction') return 'text-[#E63946]';
     if (event.category === 'campaign') return 'text-[#E69158]';
     if (event.category === 'content') return 'text-[#6B9BD1]';
     if (event.category === 'role') return 'text-[#7FB685]';
@@ -63,6 +67,7 @@ export function TimelineEvent({ event, isLast, onLabelClick }: TimelineEventProp
 
   const getBackgroundColor = () => {
     if (event.type.includes('removed')) return 'bg-[#F5F3F0]';
+    if (event.type === 'reaction') return 'bg-[#FCE8EB]';
     if (event.category === 'campaign') return 'bg-[#FDF6F2]';
     if (event.category === 'content') return 'bg-[#F3F7FB]';
     if (event.category === 'role') return 'bg-[#F3F9F5]';
@@ -139,6 +144,16 @@ export function TimelineEvent({ event, isLast, onLabelClick }: TimelineEventProp
                     <CheckCircle className="w-3 h-3" />
                     {event.metadata.milestone.toLocaleString()} {event.type.includes('watch_time') ? 'hrs' : ''} milestone
                   </span>
+                )}
+                {event.metadata?.personName && event.metadata?.linkedInUrl && (
+                  <a
+                    href={event.metadata.linkedInUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FCE8EB] text-[#E63946] border border-[#F9D5DC] text-xs font-normal transition-opacity hover:opacity-75 cursor-pointer">
+                    <Heart className="w-3 h-3" fill="currentColor" />
+                    {event.metadata.personName}
+                  </a>
                 )}
               </div>
               
