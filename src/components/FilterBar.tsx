@@ -10,6 +10,7 @@ const filters = [
   { id: 'role', label: 'Key Roles' },
   { id: 'content', label: 'Content Performance' },
   { id: 'campaign', label: 'Program Changes' },
+  { id: 'reaction', label: 'Reactions' },
 ];
 
 export function FilterBar({ activeFilter, onFilterChange }: FilterBarProps) {

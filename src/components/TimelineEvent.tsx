@@ -10,7 +10,8 @@ import {
   XCircle,
   ThumbsUp,
   ThumbsDown,
-  Heart
+  Heart,
+  ExternalLink
 } from 'lucide-react';
 import type { ActivityEvent } from '../types/activity';
 
@@ -150,9 +151,10 @@ export function TimelineEvent({ event, isLast, onLabelClick }: TimelineEventProp
                     href={event.metadata.linkedInUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FCE8EB] text-[#E63946] border border-[#F9D5DC] text-xs font-normal transition-opacity hover:opacity-75 cursor-pointer">
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FCE8EB] text-[#E63946] border border-[#F9D5DC] text-xs font-normal transition-all hover:bg-[#F9D5DC] hover:shadow-md underline cursor-pointer group">
                     <Heart className="w-3 h-3" fill="currentColor" />
                     {event.metadata.personName}
+                    <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </a>
                 )}
               </div>

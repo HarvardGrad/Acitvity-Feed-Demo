@@ -16,13 +16,19 @@ export default function App() {
 
     // Apply category filter
     if (activeFilter !== 'all') {
-      const categoryMap: Record<string, string> = {
+      const typeMap: Record<string, string | undefined> = {
         campaign: 'campaign',
         content: 'content',
         role: 'role',
+        reaction: 'reaction',
       };
+      
+      const filterValue = typeMap[activeFilter];
       filtered = filtered.filter(event => {
-        return event.category === categoryMap[activeFilter];
+        if (activeFilter === 'reaction') {
+          return event.type === 'reaction';
+        }
+        return event.category === filterValue;
       });
     }
 
@@ -35,7 +41,8 @@ export default function App() {
           event.description.toLowerCase().includes(term) ||
           event.metadata?.roleTitle?.toLowerCase().includes(term) ||
           event.metadata?.campaignName?.toLowerCase().includes(term) ||
-          event.metadata?.contentTitle?.toLowerCase().includes(term)
+          event.metadata?.contentTitle?.toLowerCase().includes(term) ||
+          event.metadata?.personName?.toLowerCase().includes(term)
         );
       });
     }
