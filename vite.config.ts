@@ -4,7 +4,7 @@
   import path from 'path';
 
   export default defineConfig({
-    base: process.env.NODE_ENV === 'production' ? '/Activity-Feed/' : '/',
+    base: process.env.NODE_ENV === 'production' ? '/Acitvity-Feed-Demo/' : '/',
     plugins: [react()],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
